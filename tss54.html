@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DM Marketing</title>
+  <link rel="icon" href="https://i.ibb.co/LpN1X0z/DM-Marketing-Logo.png" type="image/png">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #2F3645;
+      color: #E0E0E0;
+    }
+    header {
+      background-color: #1F2532;
+      padding: 15px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      margin-right: 30px;
+    }
+    .logo img {
+      height: 40px;
+      margin-right: 10px;
+    }
+    .logo h1 {
+      color: #007BFF;
+      font-size: 24px;
+      margin: 0;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+    nav ul li {
+      margin: 0 15px;
+    }
+    nav ul li a {
+      color: #E0E0E0;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: #007BFF;
+    }
+    .hero {
+      /* Placeholder da imagem, substitua pela sua imagem real */
+      background-image: url('https://via.placeholder.com/1500x600/1A202C/FFFFFF?text=Impulsione+seu+neg%C3%B3cio+com+DM+Marketing');
+      background-size: cover;
+      background-position: center;
+      height: 600px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    .hero-content {
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 40px;
+      border-radius: 10px;
+    }
+    .hero h2 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+    /* Estilo do botão CTA do Hero (agora um link <a> para melhor acessibilidade) */
+    .hero-cta-button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+      text-decoration: none; /* Remove sublinhado do link */
+      display: inline-block; /* Permite padding */
+    }
+    .hero-cta-button:hover {
+      background-color: #0056b3;
+    }
+    .section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .section h3 {
+      font-size: 36px;
+      margin-bottom: 40px;
+      color: #007BFF;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .service-card {
+      background-color: #3C475A;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+    }
+    .service-card h4 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #007BFF;
+    }
+    .service-card p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    /* --- NOVO CSS PARA A SEÇÃO DE PLANOS --- */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .plan-card {
+      background-color: #3C475A;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      text-align: center;
+      border-top: 5px solid transparent;
+      transition: transform 0.3s ease, border-top-color 0.3s ease;
+    }
+    .plan-card:hover {
+      transform: translateY(-8px);
+      border-top-color: #007BFF;
+    }
+    .plan-card h4 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #E0E0E0;
+    }
+    .plan-price {
+      font-size: 38px;
+      color: #007BFF;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .plan-price small {
+      font-size: 16px;
+      color: #E0E0E0;
+      font-weight: normal;
+    }
+    .plan-card ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+    .plan-card ul li {
+      margin-bottom: 10px;
+      font-size: 16px;
+      display: flex;
+      align-items: flex-start;
+    }
+    .plan-card ul li::before {
+      content: '✓'; /* Ícone de check */
+      color: #007BFF;
+      font-weight: bold;
+      margin-right: 10px;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .plan-button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      width: 100%;
+    }
+    .plan-button:hover {
+      background-color: #0056b3;
+    }
+    /* --- FIM CSS PLANOS --- */
+    footer {
+      background-color: #1F2532;
+      color: #E0E0E0;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 50px;
+      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.3);
+    }
+    form {
+      max-width: 500px;
+      margin: 30px auto;
+      text-align: left;
+      background: #3C475A;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+    form label {
+      font-weight: bold;
+      display: block;
+      margin: 15px 0 5px;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+    form button {
+      background: #007BFF;
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    form button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="https://i.ibb.co/LpN1X0z/DM-Marketing-Logo.png" alt="DM Marketing Logo">
+      <h1>DM Marketing</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#planos">Planos</a></li> <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-content">
+        <h2>Impulsione seu negócio com DM Marketing</h2>
+        <p>Soluções digitais personalizadas para o sucesso da sua empresa.</p>
+        <a href="#servicos" class="hero-cta-button">Conheça nossos serviços</a>
+      </div>
+    </section>
+
+    <section id="servicos" class="section">
+      <h3>Nossos Serviços</h3>
+      <div class="services-grid">
+        <div class="service-card">
+          <h4>Gestão de Mídias Sociais</h4>
+          <p>Criamos e gerenciamos suas campanhas nas principais plataformas, aumentando seu engajamento e alcance.</p>
+        </div>
+        <div class="service-card">
+          <h4>Criação de Sites</h4>
+          <p>Desenvolvemos sites modernos, responsivos e otimizados para oferecer a melhor experiência aos seus clientes.</p>
+        </div>
+        <div class="service-card">
+          <h4>SEO e Marketing de Conteúdo</h4>
+          <p>Otimizamos seu site para motores de busca e produzimos conteúdo relevante que atrai e retém clientes.</p>
+        </div>
+        <div class="service-card">
+          <h4>Anúncios Pagos (Google Ads/Meta Ads)</h4>
+          <p>Criamos e gerenciamos campanhas de anúncios eficazes para gerar leads e vendas rapidamente.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="planos" class="section">
+      <h3>Nossos Planos de Marketing</h3>
+      <div class="plans-grid">
+        
+        <div class="plan-card">
+          <h4>Plano Inicial</h4>
+          <div class="plan-price">
+            R$ 180<small>/mês</small>
+          </div>
+          <ul>
+            <li>Ideal para pequenos negócios ou quem está começando.</li>
+            <li>1 rede social (Instagram/Facebook).</li>
+            <li>4 posts por mês.</li>
+            <li>Suporte por e-mail.</li>
+            <li>Relatório mensal básico.</li>
+          </ul>
+          <a href="#contato" class="plan-button">Começar agora</a>
+        </div>
+
+        <div class="plan-card">
+          <h4>Plano Standard</h4>
+          <div class="plan-price">
+            R$ 350<small>/mês</small>
+          </div>
+          <ul>
+            <li>Perfeito para empresas que buscam crescimento.</li>
+            <li>2 redes sociais.</li>
+            <li>8 posts por mês + Stories.</li>
+            <li>Gestão básica de anúncios (tráfego).</li>
+            <li>Relatório mensal completo.</li>
+          </ul>
+          <a href="#contato" class="plan-button">Solicitar Proposta</a>
+        </div>
+
+        <div class="plan-card">
+          <h4>Plano Premium</h4>
+          <div class="plan-price">
+            R$ 580<small>/mês</small>
+          </div>
+          <ul>
+            <li>Focado em resultados e presença digital robusta.</li>
+            <li>Até 3 redes sociais.</li>
+            <li>12 posts por mês + Stories diários.</li>
+            <li>**Marketing de Conteúdo e SEO.**</li>
+            <li>Gestão avançada de Google e Meta Ads.</li>
+          </ul>
+          <a href="#contato" class="plan-button">Contratar Premium</a>
+        </div>
+        
+        <div class="plan-card">
+          <h4>Premium Plus</h4>
+          <div class="plan-price">
+            Consultar<small>/mês</small>
+          </div>
+          <ul>
+            <li>Soluções personalizadas e estratégicas de alto impacto.</li>
+            <li>Todas as redes sociais.</li>
+            <li>Posts, Stories e Reels ilimitados.</li>
+            <li>**Criação/Reforma de Site.**</li>
+            <li>Consultoria de Marketing 1:1.</li>
+          </ul>
+          <a href="#contato" class="plan-button">Consultar Valores</a>
+        </div>
+
+      </div>
+    </section>
+    <section id="sobre" class="section">
+      <h3>Sobre a DM Marketing</h3>
+      <p style="max-width: 800px; margin: 0 auto; font-size: 18px; line-height: 1.8;">
+        A DM Marketing é uma agência especializada em soluções digitais que busca transformar a presença online de seus clientes. Com uma equipe apaixonada por inovação e resultados, oferecemos estratégias personalizadas para cada negócio, garantindo crescimento e visibilidade no ambiente digital.
+      </p>
+    </section>
+
+    <section id="contato" class="section">
+      <h3>Fale Conosco</h3>
+      <form action="https://formspree.io/f/xeorzegj" method="POST" data-formspree-redirect="obrigado.html">
+        <label for="nome">Nome</label>
+        <input type="text" name="nome" id="nome" required>
+
+        <label for="email">E-mail</label>
+        <input type="email" name="email" id="email" required>
+
+        <label for="mensagem">Mensagem</label>
+        <textarea name="mensagem" id="mensagem" rows="5" required></textarea>
+
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 DM Marketing. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Script de rolagem suave para links de navegação
+    document.querySelectorAll('nav ul li a, .hero-cta-button, .plan-button').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        // Verifica se o href é uma âncora interna
+        if (this.getAttribute('href').startsWith('#')) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+              behavior: 'smooth'
+            });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
